@@ -1,0 +1,16 @@
+@echo off
+cd /d "%~dp0"
+set "CATALINA_HOME=C:\tomcat9"
+
+set "WEB=webapp"
+if exist WebContent set "WEB=WebContent"
+
+javac -encoding UTF-8 -cp "%CATALINA_HOME%\lib\servlet-api.jar" -d %WEB%\WEB-INF\classes src\com\buspass\*.java
+if errorlevel 1 (
+    echo Compile error aahe
+    pause
+    exit /b 1
+)
+
+xcopy /E /I /Y %WEB% "%CATALINA_HOME%\webapps\BusPass"
+call "%CATALINA_HOME%\bin\startup.bat"
